@@ -40,3 +40,151 @@ document.getElementById("reviewForm").addEventListener("submit", e => {
   document.getElementById("rMessage").textContent = "Thank you! This is a temporary preview in this browser. Connect a backend or form service to store reviews permanently.";
   e.target.reset();
 });
+/*
+  SKV Travels – original gold-dust particle animation.
+  No external library or CDN is required.
+*/
+(() => {
+    const canvas = document.getElementById("gold-particles");
+    if (!canvas) return;
+
+    const context = canvas.getContext("2d", { alpha: true });
+    if (!context) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) return;
+
+    const GOLD = ["#D4AF37", "#F5D77A", "#C9A45C", "#FFF0B3", "#B8860B"];
+    const pointer = { x: -1000, y: -1000, active: false };
+    let width = 0;
+    let height = 0;
+    let pixelRatio = 1;
+    let particles = [];
+    let animationFrame = 0;
+
+    const random = (min, max) => Math.random() * (max - min) + min;
+
+    function makeParticle(initial = false) {
+        return {
+            x: random(0, width),
+            y: initial ? random(0, height) : height + random(5, 45),
+            radius: random(0.7, 2.1),
+            color: GOLD[Math.floor(Math.random() * GOLD.length)],
+            alpha: random(0.25, 0.8),
+            twinkle: random(0.006, 0.018),
+            phase: random(0, Math.PI * 2),
+            drift: random(-0.22, 0.22),
+            rise: random(0.12, 0.55),
+            sparkle: Math.random() < 0.13
+        };
+    }
+
+    function resize() {
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+        const count = Math.min(115, Math.max(48, Math.round((width * height) / 13500)));
+        particles = Array.from({ length: count }, () => makeParticle(true));
+    }
+
+    function drawGlow(particle, pulse) {
+        const glowRadius = particle.radius * (particle.sparkle ? 7 : 4);
+        const gradient = context.createRadialGradient(
+            particle.x, particle.y, 0,
+            particle.x, particle.y, glowRadius
+        );
+        gradient.addColorStop(0, particle.color);
+        gradient.addColorStop(0.25, particle.color + "88");
+        gradient.addColorStop(1, particle.color + "00");
+
+        context.globalAlpha = Math.min(1, particle.alpha * pulse);
+        context.fillStyle = gradient;
+        context.beginPath();
+        context.arc(particle.x, particle.y, glowRadius, 0, Math.PI * 2);
+        context.fill();
+
+        context.globalAlpha = Math.min(1, particle.alpha * pulse);
+        context.fillStyle = "#FFF4CF";
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.radius * (particle.sparkle ? 0.9 : 0.55), 0, Math.PI * 2);
+        context.fill();
+
+        // A few particles briefly form a delicate four-point glint.
+        if (particle.sparkle && pulse > 0.72) {
+            const length = particle.radius * 3.8;
+            context.globalAlpha *= 0.55;
+            context.strokeStyle = particle.color;
+            context.lineWidth = 0.7;
+            context.beginPath();
+            context.moveTo(particle.x - length, particle.y);
+            context.lineTo(particle.x + length, particle.y);
+            context.moveTo(particle.x, particle.y - length);
+            context.lineTo(particle.x, particle.y + length);
+            context.stroke();
+        }
+    }
+
+    function animate() {
+        context.clearRect(0, 0, width, height);
+
+        for (const particle of particles) {
+            particle.phase += particle.twinkle;
+            const pulse = 0.58 + Math.sin(particle.phase) * 0.42;
+
+            particle.y -= particle.rise;
+            particle.x += particle.drift + Math.sin(particle.phase * 0.7) * 0.12;
+
+            if (pointer.active) {
+                const dx = particle.x - pointer.x;
+                const dy = particle.y - pointer.y;
+                const distance = Math.hypot(dx, dy);
+                if (distance > 0 && distance < 115) {
+                    const force = (115 - distance) / 115;
+                    particle.x += (dx / distance) * force * 0.48;
+                    particle.y += (dy / distance) * force * 0.48;
+                    particle.alpha = Math.min(1, particle.alpha + 0.006);
+                }
+            }
+
+            drawGlow(particle, pulse);
+
+            if (particle.y < -20 || particle.x < -30 || particle.x > width + 30) {
+                Object.assign(particle, makeParticle(false));
+                particle.x = random(0, width);
+            }
+        }
+
+        context.globalAlpha = 1;
+        animationFrame = window.requestAnimationFrame(animate);
+    }
+
+    canvas.addEventListener("pointermove", (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+    }, { passive: true });
+
+    canvas.addEventListener("pointerleave", () => {
+        pointer.active = false;
+    }, { passive: true });
+
+    window.addEventListener("resize", resize, { passive: true });
+
+    resize();
+    animate();
+
+    // Stop drawing when the page is hidden to save battery and CPU.
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            window.cancelAnimationFrame(animationFrame);
+        } else if (!reducedMotion.matches) {
+            animate();
+        }
+    });
+})();

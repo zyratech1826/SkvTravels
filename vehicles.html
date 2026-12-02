@@ -3,39 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore the professional profile of a Zyra Tech freelancer.">
-    <title>Travels Name | comfort in travel</title>
-
+    <meta name="description" content="Explore the SKV Tours & Travels vehicle fleet and photo gallery.">
+    <title>Our Fleet | SKV Tours & Travels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="vehicledesign.css">
+    <script src="vehicles.js" defer></script>
 </head>
 <body>
+    <canvas id="gold-particles" aria-hidden="true"></canvas>
+
     <header class="vehicle-header">
-        <nav class="vehicle-nav">
-            <a href="main.html" class="back-link">
-                <- Back to Home
-            </a>
-        </nav>
+        <a class="brand" href="index.html" aria-label="SKV Tours and Travels home">
+            <span class="brand-mark">SKV</span>
+            <span>SKV <i>TOURS &amp; TRAVELS</i><small>PREMIUM JOURNEYS</small></span>
+        </a>
+        <a href="index.html" class="back-link">← Back to Home</a>
     </header>
+
     <main>
         <section class="vehicle-hero">
-            <div class="vehicle-container">
-                <div class="vehicle-main">
-                    <div class="vehicle-image">
-                        <img id="vehicle-image" src="" alt="vehicle photos">
-                        <p>description abt photos</p>
-                    </div>
-                </div>
+            <div class="hero-inner">
+                <span class="eyebrow">TRAVEL IN COMFORT. ARRIVE IN STYLE.</span>
+                <h1 id="vehicle-title">Explore Our <em>Fleet</em></h1>
+                <p id="vehicle-intro">Choose the vehicle that suits your journey.</p>
             </div>
         </section>
-        <section class="vehicle-hero">
-            <div class="vehicle-container">
-                <div class="vehicle-main">
-                    <div class="vehicle-image">
-                        <img id="vehicle-image" src="" alt="vehicle photos">
-                        <p>description abt photos</p>
-                    </div>
+
+        <section class="gallery-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">OUR VEHICLES</span>
+                    <h2 id="gallery-title">Vehicle <em>Gallery</em></h2>
                 </div>
+                <p id="gallery-description">Take a closer look at the vehicles available for your travels.</p>
+            </div>
+
+            <div class="vehicle-gallery" id="vehicle-gallery" aria-live="polite">
+                <!-- Photos are added by vehicles.js based on the selected vehicle type. -->
+            </div>
+
+            <div class="empty-note" id="empty-note" hidden>
+                Vehicle photos will be added soon. Please contact us for availability and details.
+            </div>
+
+            <div class="gallery-actions">
+                <a class="gold-button" href="index.html#contact">Enquire About This Vehicle</a>
+                <a class="text-link" href="index.html#vehicles">View all fleet categories</a>
             </div>
         </section>
     </main>
+
+    <footer class="vehicle-footer">
+        <span>© <span id="year"></span> SKV Tours &amp; Travels</span>
+        <span>COMFORT · CARE · RELIABILITY</span>
+    </footer>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image">×</button>
+        <button class="lightbox-arrow previous" id="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+        <figure>
+            <img id="lightbox-image" src="" alt="">
+            <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+        <button class="lightbox-arrow next" id="lightbox-next" type="button" aria-label="Next photo">›</button>
+    </div>
 </body>
+</html>

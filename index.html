@@ -7,8 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="gold-particles.css">
 </head>
 <body>
+<canvas id="gold-particles" aria-hidden="true"></canvas>
 <header class="header">
     <a class="logo" href="#main">
         <span class="monogram">Name</span>
@@ -30,12 +32,11 @@
             <span class="kicker">TRAVEL IN COMFORT. ARRIVE IN STYLE.</span>
             <h1>Journeys made<br><em>remarkable.</em></h1>
             <p>Thoughtful travel for family trips, group journeys and every destination in between.</p>
-        </div></span>
-        <div class="actions">
+            <div class="actions">
             <a class="btn gold" href="#contact">Enquire Now</a>
             <a class="btn dark" href="#vehicles">Explore OurFleet</a>
         </div>
-        <div class="hero-caption">SKV TOURS & TRAVELS<span>•</span> COMFORT · CARE · RELIABILITY</div>
+            <div class="hero-caption">SKV TOURS & TRAVELS<span>•</span> COMFORT · CARE · RELIABILITY</div>
         </div>
     </section>
     <section class="intro wrap">
@@ -68,9 +69,9 @@
                 <img src="photos/minibus.jpg" alt="Mini bus" loading="lazy">
                 <div>
                 <small>GROUP TRANSPORT</small>
-                <h3>Mini Bus</h3>
+                <h3>Traveller</h3>
                 <p>A practical option for events, tours and group transportation.</p>
-                <a class="enquiry" data-choice="Mini Bus" href="vehicles.html">View mini bus</a>
+                <a class="enquiry" data-choice="Traveller" href="vehicles.html?type=traveller">View traveller</a>
             </div>
             </article>
         </div>
@@ -245,6 +246,7 @@
         <a href="#home">Back to top ↑</a>
     </footer>
 <a class="float" href="#contact" aria-label="Contact Vishnu Travels">✆</a>
+<script src="gold-particles.js"></script>
 <script src="script.js">
 </script>
 </body>

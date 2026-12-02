@@ -365,3 +365,34 @@ h2{
         margin:0
     }
 }
+/*
+  SKV Travels – premium champagne-gold particle background
+  Keep this file separate from style.css so the original design stays intact.
+*/
+#gold-particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.58;
+    mix-blend-mode: screen;
+}
+
+/* Keep the existing header and floating contact control above the animation. */
+.header {
+    z-index: 9;
+}
+
+.float {
+    z-index: 8;
+}
+
+/* Avoid unnecessary animation for visitors who request reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    #gold-particles {
+        display: none;
+    }
+}
