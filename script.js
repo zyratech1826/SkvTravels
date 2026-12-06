@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "ADD_BUSINESS_NUMBER";
+const WHATSAPP_NUMBER = "919790727378";
 document.getElementById("year").textContent = new Date().getFullYear();
 const menu = document.getElementById("menu"), nav = document.getElementById("nav");
 menu.addEventListener("click", () => nav.classList.toggle("open"));
@@ -24,7 +24,7 @@ document.getElementById("enquiryForm").addEventListener("submit", e => {
   const phone = document.getElementById("cPhone").value.trim();
   const choice = document.getElementById("cChoice").value;
   const message = document.getElementById("cMessage").value.trim();
-  sendWhatsApp(`Hello Vishnu Travels!\nName: ${name}\nContact: ${phone}\nRequirement: ${choice}\nTravel details: ${message}`);
+  sendWhatsApp(`Hello SKV TOURS & TRAVELS!\nName: ${name}\nContact: ${phone}\nRequirement: ${choice}\nTravel details: ${message}`);
 });
 document.getElementById("reviewForm").addEventListener("submit", e => {
   e.preventDefault();

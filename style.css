@@ -49,6 +49,14 @@ a
     font-weight:700;
     letter-spacing:2px
 }
+.logo-img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
 .logo i{
     font-style:normal;
     color:var(--gold)
@@ -215,8 +223,11 @@ h2{
 }
 .feet{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:17px;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    padding:0 0 20px;
+    height:100%;
+    width:100%;
 }
 .vehicle,.package{
     background:var(--panel);
@@ -225,22 +236,22 @@ h2{
 }
 .vehicle img{
     width:100%;
-    height:180px;
+    height:150px;
     object-fit:cover;
     display:block;
     filter:saturate(.75)
 }
 .vehicle>div{
-    padding:20px
+    padding:50px;
 }
 .vehicle small,.package-info>small{
     font-size:8px;
     letter-spacing:1.8px;
     color:var(--gold);
-    font-weight:700
+    font-weight:700;
 }
 .vehicle h3,.package h3{
-    font-size:22px;
+    font-size:20px;
     margin:9px 0
 }
 .vehicle p,.package p{
@@ -395,4 +406,28 @@ h2{
     #gold-particles {
         display: none;
     }
+}
+.float {
+    position: fixed;
+    right: 30px;
+    bottom: 25px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #10100f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    text-decoration: none;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    transition: 0.3s ease;
+}
+
+.float:hover {
+    background: #25D366;
+    color: white;
+    transform: scale(1.1);
 }
