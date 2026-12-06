@@ -213,17 +213,22 @@ h2{
 .vehicle,.package{
     background:var(--panel);
     border:1px solid var(--line);
-    overflow:hidden
+    overflow:hidden;
+    width:100%;
+    min-width:0;
 }
 .vehicle img{
     width:100%;
-    height:250px;
+    height:350px;
     object-fit:cover;
     display:block;
     filter:saturate(.75)
 }
 .vehicle>div{
-    padding:50px;
+    padding:25px;
+    width:70%;
+    gap:12px;
+    grid-template-columns:repeat(4,minmax(0,1fr));
 }
 .vehicle small,.package-info>small{
     font-size:8px;
@@ -284,7 +289,7 @@ h2{
 .reviews{
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:16px
+    gap:18px;
 }
 .review{
     padding:24px;
@@ -299,7 +304,8 @@ h2{
     font-size:12px;
     line-height:1.8;
     color:#c2bdb2;
-    min-height:72px
+    min-height:72px;
+
 }
 .review strong,.review small{
     display:block;
@@ -632,7 +638,7 @@ h2{
     }
 
     .feet {
-        grid-template-columns: 1fr;
+        grid-template-columns: (1fr);
         gap: 20px;
     }
 

@@ -26,20 +26,120 @@ document.getElementById("enquiryForm").addEventListener("submit", e => {
   const message = document.getElementById("cMessage").value.trim();
   sendWhatsApp(`Hello SKV TOURS & TRAVELS!\nName: ${name}\nContact: ${phone}\nRequirement: ${choice}\nTravel details: ${message}`);
 });
-document.getElementById("reviewForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const name = document.getElementById("rName").value.trim();
-  const rating = Number(document.getElementById("rRating").value);
-  const text = document.getElementById("rText").value.trim();
-  const card = document.createElement("article"); card.className = "review";
-  const stars = document.createElement("b"); stars.className = "stars"; stars.textContent = "★".repeat(rating) + "☆".repeat(5-rating);
-  const p = document.createElement("p"); p.textContent = "“" + text + "”";
-  const strong = document.createElement("strong"); strong.textContent = name;
-  const small = document.createElement("small"); small.textContent = "New review · temporary preview";
-  card.append(stars,p,strong,small); document.getElementById("reviewList").prepend(card);
-  document.getElementById("rMessage").textContent = "Thank you! This is a temporary preview in this browser. Connect a backend or form service to store reviews permanently.";
-  e.target.reset();
-});
+
+/* =========================================
+   CUSTOMER REVIEWS - SAVE PERMANENTLY
+========================================= */
+
+const reviewForm = document.getElementById("reviewForm");
+
+const REVIEW_STORAGE_KEY = "skv_travels_reviews";
+
+// Load reviews from browser storage
+function getSavedReviews() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(REVIEW_STORAGE_KEY) || "[]"
+        );
+
+        return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+// Display saved reviews
+function displaySavedReviews() {
+
+    if (!reviewList) return;
+
+    // Remove old dynamically generated cards
+    reviewList.querySelectorAll(".saved-review").forEach(card => {
+        card.remove();
+    });
+
+    const reviews = getSavedReviews();
+
+    reviews.forEach(review => {
+
+        const card = document.createElement("article");
+        card.className = "review saved-review";
+
+        const stars = document.createElement("b");
+        stars.className = "stars";
+        stars.textContent =
+            "★".repeat(review.rating) +
+            "☆".repeat(5 - review.rating);
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = '"' + review.text + '"';
+
+        const customer = document.createElement("strong");
+        customer.textContent = review.name;
+
+        const status = document.createElement("small");
+        status.textContent = "Customer feedback";
+
+        card.append(stars, paragraph, customer, status);
+
+        reviewList.appendChild(card);
+    });
+}
+
+// Submit and save customer review
+if (reviewForm && reviewList) {
+
+    reviewForm.addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const name = document.getElementById("rName").value.trim();
+        const rating = Number(document.getElementById("rRating").value);
+        const text = document.getElementById("rText").value.trim();
+
+        if (!name || !text || rating < 1 || rating > 5) {
+            alert("Please enter your name and review.");
+            return;
+        }
+
+        // Get previously saved reviews
+        const reviews = getSavedReviews();
+
+        // Add new review
+        reviews.push({
+            name: name,
+            rating: rating,
+            text: text
+        });
+
+        try {
+            // Save permanently in this browser
+            localStorage.setItem(
+                REVIEW_STORAGE_KEY,
+                JSON.stringify(reviews)
+            );
+
+            // Refresh review cards
+            displaySavedReviews();
+
+            // Clear form
+            reviewForm.reset();
+
+            document.getElementById("rMessage").textContent =
+                "Thank you! Your review has been saved.";
+
+            alert("Thank you! Your review has been saved.");
+
+        } catch (error) {
+            alert("Unable to save your review. Please try again.");
+        }
+
+    });
+
+    // Restore reviews whenever the website opens
+    displaySavedReviews();
+}
+
 /*
   SKV Travels – original gold-dust particle animation.
   No external library or CDN is required.
