@@ -188,3 +188,44 @@ document.getElementById("reviewForm").addEventListener("submit", e => {
         }
     });
 })();
+
+const reviewList = document.getElementById("reviewList");
+
+if (reviewList) {
+    let reviewTimer;
+
+    function startReviewScroll() {
+        clearInterval(reviewTimer);
+
+        reviewTimer = setInterval(() => {
+            const maxScroll =
+                reviewList.scrollWidth - reviewList.clientWidth;
+
+            if (maxScroll <= 0) return;
+
+            if (reviewList.scrollLeft >= maxScroll - 5) {
+                reviewList.scrollTo({
+                    left: 0,
+                    behavior: "smooth"
+                });
+            } else {
+                reviewList.scrollBy({
+                    left: 360,
+                    behavior: "smooth"
+                });
+            }
+        }, 3500);
+    }
+
+    function stopReviewScroll() {
+        clearInterval(reviewTimer);
+    }
+
+    startReviewScroll();
+
+    reviewList.addEventListener("mouseenter", stopReviewScroll);
+    reviewList.addEventListener("mouseleave", startReviewScroll);
+
+    reviewList.addEventListener("touchstart", stopReviewScroll);
+    reviewList.addEventListener("touchend", startReviewScroll);
+}

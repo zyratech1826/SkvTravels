@@ -236,7 +236,7 @@ h2{
 }
 .vehicle img{
     width:100%;
-    height:150px;
+    height:250px;
     object-fit:cover;
     display:block;
     filter:saturate(.75)
@@ -430,4 +430,111 @@ h2{
     background: #25D366;
     color: white;
     transform: scale(1.1);
+}
+
+/* =================================
+   CUSTOMER REVIEWS - HORIZONTAL SCROLL
+================================= */
+
+.reviews {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 15px 5px 25px;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    scrollbar-width: thin;
+    scrollbar-color: #c9a45c transparent;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Individual review card */
+
+.review {
+    flex: 0 0 340px;
+    min-width: 0;
+
+    scroll-snap-align: start;
+
+    padding: 28px;
+    border-radius: 16px;
+
+    background: #1d1e1f;
+    border: 1px solid rgba(201, 164, 92, 0.3);
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+/* Hover effect */
+
+.review:hover {
+    transform: translateY(-6px);
+    border-color: #c9a45c;
+}
+
+/* Star rating */
+
+.review .stars {
+    display: block;
+    color: #e5b85c;
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+/* Review text */
+
+.review p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #ddd;
+    margin-bottom: 22px;
+}
+
+/* Customer name */
+
+.review strong {
+    display: block;
+    color: #e5b85c;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.review small {
+    color: #999;
+    font-size: 12px;
+}
+
+/* Custom scrollbar */
+
+.reviews::-webkit-scrollbar {
+    height: 6px;
+}
+
+.reviews::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+}
+
+.reviews::-webkit-scrollbar-thumb {
+    background: #c9a45c;
+    border-radius: 10px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+    .review {
+        flex: 0 0 280px;
+        padding: 22px;
+    }
+
+    .reviews {
+        gap: 16px;
+    }
 }
